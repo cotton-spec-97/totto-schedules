@@ -1,0 +1,43 @@
+# ワークフロー名
+name: totto_schedule_bot
+on:
+  schedule:
+    # 定期実行する時間・・・①
+    - cron: '0 22 * * *'
+
+jobs:
+  build:
+    permissions:
+      contents: "read"
+      id-token: "write"
+
+    # Ubuntuの最新版環境内で処理を実行することを指定
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+
+    # 実行する処理＆コマンド指定
+    steps:
+    - uses: "actions/checkout@v4"
+
+    - name: Use Node.js 18.xx
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 18
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+
+    - id: 'auth'
+      name: 'Authenticate to Google Cloud'
+      uses: "google-github-actions/auth@v2"
+      with:
+        workload_identity_provider: ${{ secrets.WORKLOAD_IDENTITY_PROVIDER_ID}} # 作成したプロバイダのID
+        service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }} # プロバイダで指定したサービスアカウント
+
+    - name: Run script
+      run: "npm run start"

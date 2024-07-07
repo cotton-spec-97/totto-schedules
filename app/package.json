@@ -4,8 +4,7 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "start": "tsx script.ts",
-    "auth": "tsx auth.ts"
+    "start": "tsx script.ts"
   },
   "author": "msickpaler",
   "license": "ISC",
