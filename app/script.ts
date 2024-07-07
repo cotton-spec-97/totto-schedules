@@ -26,8 +26,6 @@ dayjs.tz.setDefault("Asia/Tokyo");
     timeMin: dayjs().subtract(1, "day").format(),
   });
 
-  console.log(eventList);
-
   // 新規スケジュール
   const newSchedules = schedules.filter((schedule) => {
     return !eventList.data.items?.some((event) => {
