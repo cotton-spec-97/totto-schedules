@@ -1,0 +1,7 @@
+services:
+  main:
+    build: .
+    tty: true
+    working_dir: /app
+    volumes:
+      - ./app:/app

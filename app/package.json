@@ -1,0 +1,22 @@
+{
+  "name": "puppeteer-docker",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "start": "tsx script.ts",
+    "auth": "tsx auth.ts"
+  },
+  "author": "msickpaler",
+  "license": "ISC",
+  "dependencies": {
+    "@types/node": "^20.14.8",
+    "dayjs": "^1.11.11",
+    "googleapis": "^140.0.1",
+    "playwright": "^1.45.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.2"
+  }
+}
