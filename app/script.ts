@@ -39,6 +39,8 @@ dayjs.tz.setDefault("Asia/Tokyo");
     });
   });
 
+  console.log(newSchedules);
+
   // カレンダーに予定を登録
   Promise.all(
     newSchedules.map((schedule) => {
