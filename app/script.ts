@@ -4,10 +4,13 @@ import dayjs from "dayjs";
 import { google } from "googleapis";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import { TwitterApi } from "twitter-api-v2";
+import "dayjs/locale/ja";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.tz.setDefault("Asia/Tokyo");
+dayjs.locale("ja");
 
 (async () => {
   // スクレイピング
@@ -38,6 +41,8 @@ dayjs.tz.setDefault("Asia/Tokyo");
     });
   });
 
+  if (newSchedules.length === 0) return;
+
   // カレンダーに予定を登録
   Promise.all(
     newSchedules.map((schedule) => {
@@ -57,4 +62,24 @@ dayjs.tz.setDefault("Asia/Tokyo");
 
   console.log("----新規スケジュール----");
   console.log(newSchedules);
+
+  const client = new TwitterApi({
+    appKey: process.env.TWITTER_API_KEY,
+    appSecret: process.env.TWITTER_API_SECRET,
+    accessToken: process.env.TWITTER_ACCESS_TOKEN,
+    accessSecret: process.env.TWITTER_ACCESS_SECRET,
+  });
+
+  Promise.all(
+    newSchedules.map((schedule) => {
+      const text = `【📣新着ライブ情報】\n
+    ${dayjs(schedule.start_time).format("M/DD(ddd)")}開演
+    ${dayjs(schedule.start_time).tz().format("HH:mm")}\n
+    ${schedule.title}\n${schedule.theater.name}\n${schedule.desc}`;
+
+      return client.v2.tweet(
+        text.length > 140 ? text.substring(0, 139) + "…" : text
+      );
+    })
+  );
 })();

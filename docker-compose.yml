@@ -3,5 +3,7 @@ services:
     build: .
     tty: true
     working_dir: /app
+    env_file:
+      - .env
     volumes:
       - ./app:/app
