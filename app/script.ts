@@ -12,7 +12,6 @@ dayjs.tz.setDefault("Asia/Tokyo");
 (async () => {
   // スクレイピング
   const schedules = await scrapSchedule();
-
   const auth = new google.auth.GoogleAuth({
     scopes: ["https://www.googleapis.com/auth/calendar"],
   });
@@ -39,8 +38,6 @@ dayjs.tz.setDefault("Asia/Tokyo");
     });
   });
 
-  console.log(newSchedules);
-
   // カレンダーに予定を登録
   Promise.all(
     newSchedules.map((schedule) => {
@@ -57,4 +54,7 @@ dayjs.tz.setDefault("Asia/Tokyo");
       });
     })
   );
+
+  console.log("----新規スケジュール----");
+  console.log(newSchedules);
 })();
