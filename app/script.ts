@@ -72,10 +72,11 @@ dayjs.locale("ja");
 
   Promise.all(
     newSchedules.map((schedule) => {
-      const text = `【📣新着ライブ情報】\n
-    ${dayjs(schedule.start_time).format("M/DD(ddd)")}開演
-    ${dayjs(schedule.start_time).tz().format("HH:mm")}\n
-    ${schedule.title}\n${schedule.theater.name}\n${schedule.desc}`;
+      const text = `【📣新着ライブ情報】\n${dayjs(schedule.start_time).format(
+        "M/DD(ddd)"
+      )}開演${dayjs(schedule.start_time).tz().format("HH:mm")}\n${
+        schedule.title
+      }\n${schedule.theater.name}\n${schedule.desc}`;
 
       return client.v2.tweet(
         text.length > 140 ? text.substring(0, 139) + "…" : text
