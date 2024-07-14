@@ -44,24 +44,25 @@ dayjs.locale("ja");
   if (newSchedules.length === 0) return;
 
   // カレンダーに予定を登録
-  Promise.all(
-    newSchedules.map((schedule) => {
-      return calendar.events.insert({
-        auth,
-        calendarId: "totto.live.schedule@gmail.com",
-        requestBody: {
-          summary: schedule.title,
-          location: schedule.theater.name,
-          description: `${schedule.desc}`,
-          start: { dateTime: schedule.start_time, timeZone: "Asia/Tokyo" },
-          end: { dateTime: schedule.end_time, timeZone: "Asia/Tokyo" },
-        },
-      });
-    })
-  );
+  // Promise.all(
+  //   newSchedules.map((schedule) => {
+  //     return calendar.events.insert({
+  //       auth,
+  //       calendarId: "totto.live.schedule@gmail.com",
+  //       requestBody: {
+  //         summary: schedule.title,
+  //         location: schedule.theater.name,
+  //         description: `${schedule.desc}`,
+  //         start: { dateTime: schedule.start_time, timeZone: "Asia/Tokyo" },
+  //         end: { dateTime: schedule.end_time, timeZone: "Asia/Tokyo" },
+  //       },
+  //     });
+  //   })
+  // );
 
   console.log("----新規スケジュール----");
   console.log(newSchedules);
+  console.log(process.env.TWITTER_API_KEY);
 
   const client = new TwitterApi({
     appKey: process.env.TWITTER_API_KEY,
@@ -70,16 +71,16 @@ dayjs.locale("ja");
     accessSecret: process.env.TWITTER_ACCESS_SECRET,
   });
 
-  Promise.all(
-    newSchedules.map((schedule) => {
-      const text = `【📣新着ライブ情報】\n
-    ${dayjs(schedule.start_time).format("M/DD(ddd)")}開演
-    ${dayjs(schedule.start_time).tz().format("HH:mm")}\n
-    ${schedule.title}\n${schedule.theater.name}\n${schedule.desc}`;
+  // Promise.all(
+  //   newSchedules.map((schedule) => {
+  //     const text = `【📣新着ライブ情報】\n
+  //   ${dayjs(schedule.start_time).format("M/DD(ddd)")}開演
+  //   ${dayjs(schedule.start_time).tz().format("HH:mm")}\n
+  //   ${schedule.title}\n${schedule.theater.name}\n${schedule.desc}`;
 
-      return client.v2.tweet(
-        text.length > 140 ? text.substring(0, 139) + "…" : text
-      );
-    })
-  );
+  //     return client.v2.tweet(
+  //       text.length > 140 ? text.substring(0, 139) + "…" : text
+  //     );
+  //   })
+  // );
 })();
