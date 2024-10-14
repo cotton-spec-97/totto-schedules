@@ -54,7 +54,10 @@ dayjs.locale("ja");
           location: schedule.theater.name,
           description: `${schedule.desc}`,
           start: { dateTime: schedule.start_time, timeZone: "Asia/Tokyo" },
-          end: { dateTime: schedule.end_time, timeZone: "Asia/Tokyo" },
+          end: {
+            dateTime: schedule.end_time ?? schedule.start_time,
+            timeZone: "Asia/Tokyo",
+          },
         },
       });
     })
