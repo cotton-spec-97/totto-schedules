@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     # 定期実行する時間・・・①
-    - cron: '0 0,4,10 * * *' # 9時、15時、19時
+    - cron: '0 * * * *' # 9時、15時、19時
 
 jobs:
   getSchedule:
