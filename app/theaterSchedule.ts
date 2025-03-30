@@ -77,6 +77,14 @@ const theaters: Array<Theater> = [
     name: "沼津ラクーンよしもと劇場",
     url: "https://numazu.yoshimoto.co.jp/schedule/",
   },
+  {
+    name: "よしもと道頓堀シアター",
+    url: "https://dotonbori.yoshimoto.co.jp/schedule/",
+  },
+  {
+    name: "渋谷よしもと漫才劇場",
+    url: "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/",
+  },
 ];
 
 const talentName = "トット" as const;
@@ -105,6 +113,7 @@ const formatSchedule = (text: string, date: dayjs.Dayjs, theater: Theater) => {
   return schedule;
 };
 
+/** 日毎のスケジュールチェック */
 const dayScheduleSearch = async (
   daySchedule: Locator,
   monthIndex: number,
@@ -124,6 +133,7 @@ const dayScheduleSearch = async (
   return liveInfoText.map((item) => formatSchedule(item, date, theater));
 };
 
+/** 月毎のスケジュールをチェックする */
 const monthScheduleSearch = async (
   page: Page,
   monthIndex: number,
@@ -164,7 +174,7 @@ export const scrapSchedule = async () => {
     const theater = theaters[theaterIndex];
     await page.goto(theater.url);
     if (theater.name === "ヨシモト∞ドームⅡ") {
-      await page.waitForTimeout(1000);
+      await page.waitForLoadState("domcontentloaded");
       await page.click(`.schedule-venue li:nth-child(2) a`);
     }
 
