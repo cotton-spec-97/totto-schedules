@@ -50,10 +50,6 @@ const theaters: Array<Theater> = [
     url: "https://morinomiya-manzaigekijyo.yoshimoto.co.jp/schedule/",
   },
   {
-    name: "ヨシモト∞ホール",
-    url: "https://mugendai.yoshimoto.co.jp/schedule/",
-  },
-  {
     name: "ヨシモト∞ドームⅠ",
     url: "https://mugendai-dome.yoshimoto.co.jp/schedule/",
   },
