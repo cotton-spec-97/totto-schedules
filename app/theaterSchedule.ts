@@ -174,7 +174,7 @@ export const scrapSchedule = async () => {
     const theater = theaters[theaterIndex];
     await page.goto(theater.url);
     if (theater.name === "ヨシモト∞ドームⅡ") {
-      await page.waitForLoadState("domcontentloaded");
+      await page.waitForTimeout(3000);
       await page.click(`.schedule-venue li:nth-child(2) a`);
     }
 
