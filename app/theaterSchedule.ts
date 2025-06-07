@@ -168,11 +168,8 @@ export const scrapSchedule = async () => {
 
   for (let theaterIndex = 0; theaters.length > theaterIndex; theaterIndex++) {
     const theater = theaters[theaterIndex];
+    console.log(theater);
     await page.goto(theater.url);
-    if (theater.name === "ヨシモト∞ドームⅡ") {
-      await page.waitForTimeout(3000);
-      await page.click(`.schedule-venue li:nth-child(2) a`);
-    }
 
     // 3ヶ月分のスケジュールを確認する
     for (let monthIndex = 0; tabs.length > monthIndex; monthIndex++) {
