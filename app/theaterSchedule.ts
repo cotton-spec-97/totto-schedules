@@ -49,14 +49,14 @@ const theaters: Array<Theater> = [
     name: "森ノ宮よしもと漫才劇場",
     url: "https://morinomiya-manzaigekijyo.yoshimoto.co.jp/schedule/",
   },
-  {
-    name: "ヨシモト∞ドームⅠ",
-    url: "https://mugendai-dome.yoshimoto.co.jp/schedule/",
-  },
-  {
-    name: "ヨシモト∞ドームⅡ",
-    url: "https://mugendai-dome.yoshimoto.co.jp/schedule/",
-  },
+  // {
+  //   name: "ヨシモト∞ドームⅠ",
+  //   url: "https://mugendai-dome.yoshimoto.co.jp/schedule/",
+  // },
+  // {
+  //   name: "ヨシモト∞ドームⅡ",
+  //   url: "https://mugendai-dome.yoshimoto.co.jp/schedule/",
+  // },
   {
     name: "よしもと幕張イオンモール劇場",
     url: "https://makuhari.yoshimoto.co.jp/schedule/",
