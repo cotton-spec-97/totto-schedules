@@ -157,29 +157,44 @@ const selectSchedules = (schedules: Array<Schedule>, talentName: string) => {
 };
 
 /** 劇場のスケジュールを取得する */
-export const scrapSchedule = async () => {
+export const scrapScheduleAll = async () => {
+  const results = await Promise.allSettled(
+    theaters.map((theater) => scrapSchedule(theater))
+  );
+  const parseSchedules = results.flatMap((result) => {
+    if (result.status === "rejected") {
+      console.error(result.reason);
+      return [];
+    }
+    return result.value;
+  });
+
+  return parseSchedules;
+};
+
+export const scrapSchedule = async (theater: Theater) => {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext();
   const page = await context.newPage();
 
   const tabs = ["今月", "来月", "再来月"];
-
   const parseSchedules: Array<Schedule> = [];
 
-  for (let theaterIndex = 0; theaters.length > theaterIndex; theaterIndex++) {
-    const theater = theaters[theaterIndex];
-    console.log(theater);
-    await page.goto(theater.url);
+  console.log(`start: ${theater.name}`);
+  await page.goto(theater.url);
 
+  try {
     // 3ヶ月分のスケジュールを確認する
     for (let monthIndex = 0; tabs.length > monthIndex; monthIndex++) {
       await page.click(`.calendar-month li:nth-child(${monthIndex + 1}) a`);
       const schedules = await monthScheduleSearch(page, monthIndex, theater);
       parseSchedules.push(...selectSchedules(schedules, talentName));
     }
+  } catch (error) {
+    throw new Error("エラーが発生しました");
+  } finally {
+    await browser.close();
   }
-
-  await browser.close();
 
   return parseSchedules;
 };

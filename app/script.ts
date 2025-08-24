@@ -1,4 +1,4 @@
-import { scrapSchedule } from "./theaterSchedule";
+import { scrapScheduleAll } from "./theaterSchedule";
 import type { Schedule } from "./theaterSchedule";
 import dayjs from "dayjs";
 import { google } from "googleapis";
@@ -14,7 +14,7 @@ dayjs.locale("ja");
 
 (async () => {
   // スクレイピング
-  const schedules = await scrapSchedule();
+  const schedules = await scrapScheduleAll();
   const auth = new google.auth.GoogleAuth({
     scopes: ["https://www.googleapis.com/auth/calendar"],
   });
@@ -64,6 +64,7 @@ dayjs.locale("ja");
   );
 
   console.log("----新規スケジュール----");
+  console.log(`${newSchedules.length}件の新規スケジュールがあります。`);
   console.log(newSchedules);
 
   const client = new TwitterApi({
