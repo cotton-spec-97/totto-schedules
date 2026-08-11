@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "tsx script.ts",
-    "tw": "tsx twitter.ts"
+    "start:schedule": "tsx script.ts schedule",
+    "start:ticket": "tsx script.ts ticket"
   },
   "author": "msickpaler",
   "license": "ISC",
@@ -14,8 +15,7 @@
     "dayjs": "^1.11.11",
     "dotenv": "^16.4.5",
     "googleapis": "^140.0.1",
-    "playwright": "^1.45.0",
-    "twitter-api-v2": "^1.25.0"
+    "playwright": "^1.45.0"
   },
   "devDependencies": {
     "tsx": "^4.16.0",

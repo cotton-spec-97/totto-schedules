@@ -1,0 +1,38 @@
+name: 新着ライブ情報チェック
+
+on:
+  schedule:
+    # JST 6:00, 12:00, 18:00, 0:00 (= UTC 21:00, 3:00, 9:00, 15:00) の1日4回
+    - cron: "0 21,3,9,15 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  check-schedule:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Write Google service account key
+        run: echo "$GOOGLE_SERVICE_ACCOUNT_KEY" > key.json
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+
+      - name: Run schedule check
+        run: npm run start:schedule
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ./key.json
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
